@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quarry & Crusher ERP</title>
+<link rel="stylesheet" href="/assets/style.css?v=5">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="card">
+    <h1 data-t="app_title">Quarry & Crusher Management</h1>
+    <label><span data-t="tenant">Company code</span><input name="tenant_code" placeholder="ISKILI" required></label>
+    <label><span data-t="username">Username</span><input name="username" autocomplete="username" required></label>
+    <label><span data-t="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <div class="err" id="loginErr"></div>
+    <button class="btn primary big" data-t="login">Sign in</button>
+    <select id="langLogin"><option value="en">English</option><option value="ta">தமிழ்</option></select>
+  </form>
+</div>
+<div id="app" class="hidden">
+  <header>
+    <b data-t="app_title">Quarry & Crusher Management</b>
+    <nav id="nav"></nav>
+    <span class="spacer"></span>
+    <span id="who"></span>
+    <select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option></select>
+    <button class="btn" id="logout" data-t="logout">Logout</button>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast"></div>
+<script src="/assets/app.js?v=5"></script>
+</body>
+</html>

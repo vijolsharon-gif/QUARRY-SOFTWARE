@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="manifest" href="/assets/manifest.json">
+<title>Owner Mobile — Quarry & Crusher</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+body{padding-bottom:74px}
+.m-hdr{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--pri);color:#fff;position:sticky;top:0;z-index:10}
+.m-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:20}
+.m-nav button{border:0;background:none;color:var(--mut);padding:10px 4px;font-size:12px;font-weight:600;cursor:pointer}
+.m-nav button.on{color:var(--pri);border-top:3px solid var(--pri)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.bar-fill{height:14px;background:var(--pri);border-radius:4px;min-width:2px}
+</style>
+</head>
+<body>
+<div id="mLogin" class="login hidden">
+  <form id="mLoginForm" class="card">
+    <h1 data-t="mobile_app">Owner Mobile App</h1>
+    <label><span data-t="tenant">Company code</span><input name="tenant_code" placeholder="ISKILI" required></label>
+    <label><span data-t="username">Username</span><input name="username" required></label>
+    <label><span data-t="password">Password</span><input name="password" type="password" required></label>
+    <div class="err" id="mErr"></div>
+    <button class="btn primary big" data-t="login">Sign in</button>
+  </form>
+</div>
+<div id="mApp" class="hidden">
+  <div class="m-hdr">
+    <div><b id="mSite">Quarry Owner</b><div style="font-size:12px;opacity:.85" id="mWho"></div></div>
+    <div style="display:flex;gap:6px">
+      <select id="mLang" style="min-height:34px;padding:4px;width:auto"><option value="en">EN</option><option value="ta">தமிழ்</option></select>
+      <button class="btn sm" id="mOut" data-t="logout">Logout</button>
+    </div>
+  </div>
+  <main id="mView" style="padding:12px;max-width:640px;margin:auto"></main>
+  <nav class="m-nav" id="mNav"></nav>
+</div>
+<div id="toast"></div>
+<script src="/assets/owner.js"></script>
+</body>
+</html>
