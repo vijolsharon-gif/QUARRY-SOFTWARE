@@ -1,0 +1,21 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+alembic>=1.13
+pydantic>=2.6
+pydantic-settings>=2.2
+pyjwt>=2.8
+argon2-cffi>=23.1
+pyserial>=3.5
+pillow>=10.2
+qrcode[pil]>=7.4
+openpyxl>=3.1
+reportlab>=4.1
+httpx>=0.27
+cryptography>=42
+python-multipart>=0.0.9
+tzdata
+psycopg[binary]>=3.1   # only needed for PostgreSQL / cloud
+# opencv-python-headless  # optional: real USB/IP cameras (QMS_CAMERA_MODE=opencv)
+pytest>=8
+numpy>=1.26

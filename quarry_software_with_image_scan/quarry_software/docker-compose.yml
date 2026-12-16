@@ -1,0 +1,40 @@
+# LOCAL SITE (offline-first, SQLite):   docker compose up -d local
+# CLOUD SERVER (PostgreSQL):            docker compose --profile cloud up -d cloud db
+services:
+  local:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      QMS_DATABASE_URL: sqlite:////data/local.db
+      QMS_DATA_DIR: /data
+      QMS_SECRET_KEY: ${QMS_SECRET_KEY:?set a long random secret in .env}
+      QMS_DEVICE_ID: ${QMS_DEVICE_ID:-SITE1-WB-01}
+      QMS_CLOUD_URL: ${QMS_CLOUD_URL:-}
+      QMS_CLOUD_TOKEN: ${QMS_CLOUD_TOKEN:-}
+      QMS_PUBLIC_BASE_URL: ${QMS_PUBLIC_BASE_URL:-http://localhost:8000}
+      QMS_SCALE_MODE: ${QMS_SCALE_MODE:-simulator}
+      QMS_VISION_PROVIDER: ${QMS_VISION_PROVIDER:-auto}
+      QMS_VISION_API_KEY: ${QMS_VISION_API_KEY:-}
+      QMS_SEED_ARGS: ${QMS_SEED_ARGS:---no-demo-data --code DEMO}
+    volumes: ["qms_local:/data"]
+    restart: unless-stopped
+    # For a real indicator on Linux add:  devices: ["/dev/ttyUSB0:/dev/ttyUSB0"]  and QMS_SCALE_PORT=/dev/ttyUSB0
+    # On Windows weighbridge PCs run without Docker (see docs/SETUP.md) so COM ports are reachable.
+  db:
+    image: postgres:16
+    profiles: [cloud]
+    environment: {POSTGRES_USER: qms, POSTGRES_PASSWORD: "${PG_PASSWORD:-change-me}", POSTGRES_DB: qms}
+    volumes: ["qms_pg:/var/lib/postgresql/data"]
+  cloud:
+    build: ./backend
+    profiles: [cloud]
+    depends_on: [db]
+    ports: ["8001:8000"]
+    environment:
+      QMS_DATABASE_URL: postgresql+psycopg://qms:${PG_PASSWORD:-change-me}@db/qms
+      QMS_DATA_DIR: /data
+      QMS_SECRET_KEY: ${QMS_SECRET_KEY:?set a long random secret in .env}
+      QMS_DEVICE_ID: CLOUD
+      QMS_SEED_ARGS: ${QMS_SEED_ARGS:---no-demo-data --code DEMO}
+    volumes: ["qms_cloud:/data"]
+volumes: {qms_local: {}, qms_pg: {}, qms_cloud: {}}

@@ -1,0 +1,8 @@
+{
+  "name": "Quarry Owner Mobile",
+  "short_name": "Quarry Owner",
+  "start_url": "/owner",
+  "display": "standalone",
+  "background_color": "#10171d",
+  "theme_color": "#1f5f8b"
+}
