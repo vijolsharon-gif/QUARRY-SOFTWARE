@@ -101,3 +101,20 @@ def test_excel_templates_and_bulk_import(client, H, sim, ids):
     assert res_p.status_code == 200 and res_p.json()["imported"] == 1
     inv_after = client.get(f"/api/invoices/{inv['id']}", headers=H["accountant"]).json()
     assert inv_after["status"] == "paid" and inv_after["balance_amount"] == 0.0
+
+
+def test_excel_image_import_and_owner_summary(client, H):
+    from PIL import Image
+    img = Image.new("RGB", (200, 80), (255, 255, 255))
+    ibuf = io.BytesIO(); img.save(ibuf, "PNG")
+    res = client.post(
+        "/api/excel/import-image",
+        headers=H["accountant"],
+        files={"file": ("sheet.png", ibuf.getvalue(), "image/png")},
+        data={"hint_text": "name | phone | type | credit_limit\nPhoto Infra | 9840088888 | credit | 100000"},
+    )
+    assert res.status_code == 200, res.text
+    j = res.json()
+    assert j["kind"] == "customers" and j["imported"] == 1
+    assert "Customer Master Sheet" in j["summary_en"]
+    assert "வாடிக்கையாளர்" in j["summary_ta"]

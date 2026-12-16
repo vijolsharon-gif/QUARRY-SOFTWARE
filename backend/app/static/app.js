@@ -360,6 +360,12 @@ async function vExcel() {
       <label><span>Excel (.xlsx)</span><input type="file" id="xFile" accept=".xlsx"></label>
       <button class="btn primary" id="xUp">${t("upload")}</button>
       <pre id="xRes" class="hint"></pre>
+    </div>
+    <div class="card"><h2>Import from Excel Photo / Screenshot (AI)</h2>
+      <div class="row"><label><span>Sheet Type (Auto-detect if blank)</span><select id="xiKind"><option value="">Auto-detect</option><option value="customers">Customers</option><option value="vehicles">Vehicles</option><option value="rates">Rates</option><option value="payments">Payments</option></select></label>
+      <label><span>Excel Image (.png, .jpg)</span><input type="file" id="xiFile" accept="image/*"></label></div>
+      <button class="btn ok" id="xiUp">Analyze & Auto-Fill</button>
+      <div id="xiOut" style="margin-top:10px"></div>
     </div></div>`;
   $("#xSync").onclick = async () => { await api("/excel/sync", { method: "POST" }); toast("Excel workbook synced ✓"); vExcel(); };
   $("#xDl").onclick = async () => { const b = await api("/excel/workbook", { blob: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "quarry_ledger.xlsx"; a.click(); };
@@ -369,6 +375,15 @@ async function vExcel() {
     const fd = new FormData(); fd.append("file", f);
     try { const r = await api(`/excel/import/${$("#xKind").value}`, { method: "POST", form: fd }); $("#xRes").textContent = JSON.stringify(r, null, 2); toast(`Imported ${r.imported}, Updated ${r.updated}`); await loadMasters(); }
     catch (x) { toast(x.message, true); }
+  };
+  $("#xiUp").onclick = async () => {
+    const f = $("#xiFile").files[0]; if (!f) return toast("Choose an image file", true);
+    const fd = new FormData(); fd.append("file", f); if ($("#xiKind").value) fd.append("kind", $("#xiKind").value);
+    try {
+      const r = await api("/excel/import-image", { method: "POST", form: fd });
+      $("#xiOut").innerHTML = `<div class="pill stable">${esc(r.kind.toUpperCase())}</div><p><b>${esc(r.summary_en)}</b></p><p class="hint">${esc(r.summary_ta)}</p><p>Imported: <b>${r.imported}</b> | Updated: <b>${r.updated}</b> | Errors: <b>${r.errors.length}</b></p>`;
+      toast(`Auto-filled ${r.imported} row(s) ✓`); await loadMasters();
+    } catch (x) { toast(x.message, true); }
   };
 }
 

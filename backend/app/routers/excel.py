@@ -1,9 +1,10 @@
 """Excel Integration endpoints: live workbook status, sync, download, templates, and bulk import."""
-from fastapi import APIRouter, Depends, File, UploadFile
+from typing import Optional
+from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.responses import Response
 
 from ..deps import Ctx, require
-from ..services import excel_store
+from ..services import excel_image_import, excel_store
 
 router = APIRouter(prefix="/excel", tags=["excel"])
 
@@ -43,3 +44,12 @@ async def import_from_excel(kind: str, file: UploadFile = File(...),
                             ctx: Ctx = Depends(require("excel.manage"))):
     content = await file.read()
     return excel_store.import_excel(ctx, kind, content)
+
+
+@router.post("/import-image")
+async def import_from_excel_image(file: UploadFile = File(...),
+                                  kind: Optional[str] = Form(default=None),
+                                  hint_text: Optional[str] = Form(default=None),
+                                  ctx: Ctx = Depends(require("excel.manage"))):
+    content = await file.read()
+    return excel_image_import.import_excel_image(ctx, content, kind_override=kind, hint_text=hint_text)
